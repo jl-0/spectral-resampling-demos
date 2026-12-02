@@ -5,7 +5,7 @@ imaging spectroscopy, using **EMIT L2A reflectance, collection V002 (2023)** as 
 for future sensors such as EAGLE-VSWIR, where multiple instruments must be combined for the
 best possible product.
 
-| Notebook | Run it | What it shows |
+| Notebook | Run&nbsp;in&nbsp;Google&nbsp;Colab | What it shows |
 |---|---|---|
 | [`01_smile_and_lineshape.ipynb`](notebooks/01_smile_and_lineshape.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jl-0/spectral-resampling-demos/blob/main/notebooks/01_smile_and_lineshape.ipynb) | What smile and lineshape are; EMIT's real (tiny) smile; errors from SRF-shape, centre and FWHM mismatch; band-depth sensitivity (kaolinite vs Nd); cross-sensor resampling without double blur. No download, no login. |
 | [`02_real_emit_l2a.ipynb`](notebooks/02_real_emit_l2a.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jl-0/spectral-resampling-demos/blob/main/notebooks/02_real_emit_l2a.ipynb) | Find/download a 2023 V002 granule at Cuprite NV; what spectral info the product does and doesn't carry; GLT crosstrack-sample map; scene-wide error from a hypothetical smile; resample to Sentinel-2; write QGIS-ready spectral GeoTIFFs. Downloads one ~1.9 GB granule; needs a free Earthdata Login. |
