@@ -1,0 +1,36 @@
+# Conda environment for the QGIS + EnMAP-Box demo container.
+# QGIS 4.4 from conda-forge builds natively for linux-64 (Codespaces) and
+# linux-aarch64 (Apple Silicon via Docker/Colima), so one file serves both.
+name: demo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - qgis=4.4
+  # EnMAP-Box core requirements (enmap-box .env/conda/enmapbox-base.yml)
+  - pyqtgraph
+  - colorama
+  - defusedxml
+  - skops
+  - scikit-learn>=1.4
+  - matplotlib-base
+  - netcdf4            # EnMAP-Box "Import EMIT L2A product"
+  - requests           # enmap-box scripts/setup_repository.py
+  - gitpython
+  - docutils
+  - markdown           # enmap-box scripts/create_plugin.py
+  # demo notebooks
+  - numpy
+  - scipy
+  - xarray
+  - h5netcdf
+  - h5py
+  - rasterio
+  - earthaccess
+  - jupyterlab
+  - ipykernel
+  - nbclient
+  - nbformat
+  - pytest
+  - pytest-xdist
+  - pip

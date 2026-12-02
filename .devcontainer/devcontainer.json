@@ -1,0 +1,30 @@
+{
+  "name": "QGIS 4.4 + EnMAP-Box (fork) + resampling demos",
+  "build": { "dockerfile": "Dockerfile", "context": "." },
+  "features": {
+    // Browser-viewable Linux desktop (noVNC) for the QGIS GUI: http://localhost:6080, password "vscode"
+    "ghcr.io/devcontainers/features/desktop-lite:1": { "webPort": "6080", "vncPort": "5901", "password": "vscode" }
+  },
+  "forwardPorts": [6080, 8888],
+  // Also publish the desktop for plain `devcontainer up` / docker users (VS Code and Codespaces use forwardPorts).
+  "appPort": ["6080:6080"],
+  "portsAttributes": {
+    "6080": { "label": "QGIS desktop (noVNC)", "onAutoForward": "notify" },
+    "8888": { "label": "JupyterLab" }
+  },
+  "containerEnv": {
+    // Which EnMAP-Box to install as the QGIS plugin. Override to try other branches/forks.
+    "ENMAPBOX_REPO": "https://github.com/jl-0/enmap-box.git",
+    "ENMAPBOX_REF": "resampling-exact-wavelength-source-fwhm"
+  },
+  "hostRequirements": { "cpus": 4, "memory": "8gb" },
+  "postCreateCommand": "bash .devcontainer/setup-enmapbox.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter"],
+      "settings": { "python.defaultInterpreterPath": "/opt/conda/envs/demo/bin/python" }
+    },
+    "codespaces": { "openFiles": [".devcontainer/START-HERE.md"] }
+  },
+  "remoteUser": "vscode"
+}

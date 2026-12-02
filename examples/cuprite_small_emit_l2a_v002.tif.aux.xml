@@ -1,0 +1,908 @@
+<PAMDataset>
+  <PAMRasterBand band="1">
+    <Description>380.82 nm</Description>
+    <Histograms>
+      <HistItem>
+        <HistMin>0.04022539927003285</HistMin>
+        <HistMax>0.1328003540790329</HistMax>
+        <BucketCount>120</BucketCount>
+        <IncludeOutOfRange>0</IncludeOutOfRange>
+        <Approximate>0</Approximate>
+        <HistCounts>2|0|0|0|0|2|6|3|2|16|23|32|33|34|41|49|57|77|88|88|96|75|76|40|32|36|41|41|64|65|67|59|72|74|88|63|67|71|75|51|75|100|108|108|123|111|73|97|86|70|63|58|42|38|52|56|39|37|25|41|35|33|38|20|24|23|32|29|21|22|24|20|16|23|3|9|21|15|13|3|10|8|1|6|13|15|0|5|5|3|0|2|3|0|2|1|0|1|1|0|0|0|1|1|0|3|0|0|0|1|1|0|2|0|1|0|1|0|0|2</HistCounts>
+      </HistItem>
+    </Histograms>
+    <Metadata>
+      <MDI key="STATISTICS_MINIMUM">0.040607940405607</MDI>
+      <MDI key="STATISTICS_MAXIMUM">0.13241781294346</MDI>
+      <MDI key="STATISTICS_MEAN">0.07144215063474</MDI>
+      <MDI key="STATISTICS_STDDEV">0.013796773510264</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">100</MDI>
+    </Metadata>
+  </PAMRasterBand>
+  <PAMRasterBand band="2">
+    <Description>388.22 nm</Description>
+    <Histograms>
+      <HistItem>
+        <HistMin>0.04401634273857906</HistMin>
+        <HistMax>0.141932029148628</HistMax>
+        <BucketCount>116</BucketCount>
+        <IncludeOutOfRange>0</IncludeOutOfRange>
+        <Approximate>0</Approximate>
+        <HistCounts>2|0|0|0|7|0|3|10|12|29|32|39|40|39|53|53|72|89|83|100|96|66|39|31|38|43|43|84|77|46|77|72|90|69|73|70|57|74|65|104|85|128|136|102|96|73|91|63|66|56|42|36|53|37|38|47|35|42|40|28|27|23|27|21|27|23|32|20|20|18|30|12|19|13|10|12|10|5|19|6|3|9|5|9|5|12|1|1|3|4|3|0|4|2|0|1|1|0|1|0|0|2|0|2|1|1|0|0|0|1|2|0|1|0|0|2</HistCounts>
+      </HistItem>
+    </Histograms>
+    <Metadata>
+      <MDI key="STATISTICS_MINIMUM">0.044434785842896</MDI>
+      <MDI key="STATISTICS_MAXIMUM">0.14151358604431</MDI>
+      <MDI key="STATISTICS_MEAN">0.076765516169671</MDI>
+      <MDI key="STATISTICS_STDDEV">0.01503185934543</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">100</MDI>
+    </Metadata>
+  </PAMRasterBand>
+  <PAMRasterBand band="3">
+    <Description>395.63 nm</Description>
+    <Histograms>
+      <HistItem>
+        <HistMin>0.04733527390205342</HistMin>
+        <HistMax>0.1521572178796582</HistMax>
+        <BucketCount>115</BucketCount>
+        <IncludeOutOfRange>0</IncludeOutOfRange>
+        <Approximate>0</Approximate>
+        <HistCounts>2|0|0|0|2|5|1|12|17|21|29|44|41|49|42|50|79|80|83|96|88|72|46|35|41|49|57|60|63|82|72|66|81|82|71|58|77|68|90|82|137|110|121|107|75|79|78|67|58|59|44|38|42|40|51|28|50|35|21|35|26|25|20|27|16|23|25|26|22|34|11|21|20|12|13|8|11|7|9|9|9|12|5|8|7|10|2|4|4|0|6|5|0|1|1|0|1|0|1|0|0|1|1|4|0|0|0|0|0|4|0|0|0|0|2</HistCounts>
+      </HistItem>
+    </Histograms>
+    <Metadata>
+      <MDI key="STATISTICS_MINIMUM">0.047787092626095</MDI>
+      <MDI key="STATISTICS_MAXIMUM">0.15170539915562</MDI>
+      <MDI key="STATISTICS_MEAN">0.082625650544219</MDI>
+      <MDI key="STATISTICS_STDDEV">0.016273556774824</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">100</MDI>
+    </Metadata>
+  </PAMRasterBand>
+  <PAMRasterBand band="4">
+    <Description>403.04 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="5">
+    <Description>410.45 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="6">
+    <Description>417.87 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="7">
+    <Description>425.29 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="8">
+    <Description>432.71 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="9">
+    <Description>440.13 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="10">
+    <Description>447.56 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="11">
+    <Description>454.98 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="12">
+    <Description>462.41 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="13">
+    <Description>469.84 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="14">
+    <Description>477.28 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="15">
+    <Description>484.71 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="16">
+    <Description>492.15 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="17">
+    <Description>499.58 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="18">
+    <Description>507.02 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="19">
+    <Description>514.46 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="20">
+    <Description>521.90 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="21">
+    <Description>529.35 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="22">
+    <Description>536.79 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="23">
+    <Description>544.23 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="24">
+    <Description>551.68 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="25">
+    <Description>559.13 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="26">
+    <Description>566.58 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="27">
+    <Description>574.02 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="28">
+    <Description>581.47 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="29">
+    <Description>588.92 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="30">
+    <Description>596.37 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="31">
+    <Description>603.82 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="32">
+    <Description>611.28 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="33">
+    <Description>618.73 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="34">
+    <Description>626.18 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="35">
+    <Description>633.63 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="36">
+    <Description>641.09 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="37">
+    <Description>648.54 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="38">
+    <Description>656.00 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="39">
+    <Description>663.45 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="40">
+    <Description>670.91 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="41">
+    <Description>678.37 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="42">
+    <Description>685.82 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="43">
+    <Description>693.28 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="44">
+    <Description>700.74 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="45">
+    <Description>708.20 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="46">
+    <Description>715.65 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="47">
+    <Description>723.11 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="48">
+    <Description>730.57 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="49">
+    <Description>738.03 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="50">
+    <Description>745.49 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="51">
+    <Description>752.95 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="52">
+    <Description>760.41 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="53">
+    <Description>767.87 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="54">
+    <Description>775.33 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="55">
+    <Description>782.79 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="56">
+    <Description>790.25 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="57">
+    <Description>797.71 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="58">
+    <Description>805.17 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="59">
+    <Description>812.64 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="60">
+    <Description>820.10 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="61">
+    <Description>827.56 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="62">
+    <Description>835.02 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="63">
+    <Description>842.48 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="64">
+    <Description>849.94 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="65">
+    <Description>857.41 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="66">
+    <Description>864.87 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="67">
+    <Description>872.33 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="68">
+    <Description>879.79 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="69">
+    <Description>887.25 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="70">
+    <Description>894.72 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="71">
+    <Description>902.18 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="72">
+    <Description>909.64 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="73">
+    <Description>917.10 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="74">
+    <Description>924.57 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="75">
+    <Description>932.03 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="76">
+    <Description>939.49 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="77">
+    <Description>946.95 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="78">
+    <Description>954.42 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="79">
+    <Description>961.88 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="80">
+    <Description>969.34 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="81">
+    <Description>976.80 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="82">
+    <Description>984.26 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="83">
+    <Description>991.72 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="84">
+    <Description>999.19 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="85">
+    <Description>1006.65 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="86">
+    <Description>1014.11 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="87">
+    <Description>1021.57 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="88">
+    <Description>1029.03 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="89">
+    <Description>1036.49 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="90">
+    <Description>1043.95 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="91">
+    <Description>1051.41 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="92">
+    <Description>1058.87 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="93">
+    <Description>1066.33 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="94">
+    <Description>1073.79 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="95">
+    <Description>1081.25 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="96">
+    <Description>1088.71 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="97">
+    <Description>1096.17 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="98">
+    <Description>1103.63 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="99">
+    <Description>1111.09 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="100">
+    <Description>1118.55 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="101">
+    <Description>1126.01 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="102">
+    <Description>1133.47 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="103">
+    <Description>1140.93 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="104">
+    <Description>1148.39 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="105">
+    <Description>1155.84 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="106">
+    <Description>1163.30 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="107">
+    <Description>1170.76 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="108">
+    <Description>1178.22 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="109">
+    <Description>1185.67 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="110">
+    <Description>1193.13 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="111">
+    <Description>1200.59 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="112">
+    <Description>1208.05 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="113">
+    <Description>1215.50 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="114">
+    <Description>1222.96 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="115">
+    <Description>1230.42 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="116">
+    <Description>1237.87 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="117">
+    <Description>1245.33 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="118">
+    <Description>1252.79 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="119">
+    <Description>1260.24 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="120">
+    <Description>1267.70 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="121">
+    <Description>1275.15 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="122">
+    <Description>1282.61 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="123">
+    <Description>1290.06 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="124">
+    <Description>1297.52 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="125">
+    <Description>1304.97 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="126">
+    <Description>1312.43 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="127">
+    <Description>1319.88 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="128">
+    <Description>1327.33 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="129">
+    <Description>1334.79 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="130">
+    <Description>1342.24 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="131">
+    <Description>1349.69 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="132">
+    <Description>1357.15 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="133">
+    <Description>1364.60 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="134">
+    <Description>1372.05 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="135">
+    <Description>1379.50 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="136">
+    <Description>1386.95 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="137">
+    <Description>1394.41 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="138">
+    <Description>1401.86 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="139">
+    <Description>1409.31 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="140">
+    <Description>1416.76 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="141">
+    <Description>1424.21 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="142">
+    <Description>1431.66 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="143">
+    <Description>1439.10 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="144">
+    <Description>1446.55 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="145">
+    <Description>1454.00 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="146">
+    <Description>1461.45 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="147">
+    <Description>1468.90 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="148">
+    <Description>1476.34 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="149">
+    <Description>1483.79 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="150">
+    <Description>1491.24 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="151">
+    <Description>1498.69 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="152">
+    <Description>1506.13 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="153">
+    <Description>1513.58 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="154">
+    <Description>1521.02 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="155">
+    <Description>1528.47 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="156">
+    <Description>1535.91 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="157">
+    <Description>1543.36 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="158">
+    <Description>1550.80 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="159">
+    <Description>1558.25 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="160">
+    <Description>1565.69 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="161">
+    <Description>1573.13 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="162">
+    <Description>1580.57 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="163">
+    <Description>1588.02 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="164">
+    <Description>1595.46 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="165">
+    <Description>1602.90 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="166">
+    <Description>1610.34 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="167">
+    <Description>1617.78 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="168">
+    <Description>1625.22 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="169">
+    <Description>1632.66 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="170">
+    <Description>1640.10 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="171">
+    <Description>1647.54 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="172">
+    <Description>1654.98 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="173">
+    <Description>1662.42 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="174">
+    <Description>1669.86 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="175">
+    <Description>1677.30 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="176">
+    <Description>1684.73 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="177">
+    <Description>1692.17 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="178">
+    <Description>1699.61 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="179">
+    <Description>1707.04 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="180">
+    <Description>1714.48 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="181">
+    <Description>1721.92 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="182">
+    <Description>1729.35 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="183">
+    <Description>1736.79 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="184">
+    <Description>1744.22 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="185">
+    <Description>1751.65 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="186">
+    <Description>1759.09 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="187">
+    <Description>1766.52 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="188">
+    <Description>1773.95 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="189">
+    <Description>1781.39 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="190">
+    <Description>1788.82 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="191">
+    <Description>1796.25 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="192">
+    <Description>1803.68 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="193">
+    <Description>1811.11 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="194">
+    <Description>1818.54 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="195">
+    <Description>1825.97 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="196">
+    <Description>1833.40 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="197">
+    <Description>1840.83 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="198">
+    <Description>1848.26 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="199">
+    <Description>1855.69 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="200">
+    <Description>1863.12 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="201">
+    <Description>1870.55 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="202">
+    <Description>1877.97 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="203">
+    <Description>1885.40 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="204">
+    <Description>1892.83 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="205">
+    <Description>1900.25 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="206">
+    <Description>1907.68 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="207">
+    <Description>1915.10 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="208">
+    <Description>1922.53 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="209">
+    <Description>1929.95 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="210">
+    <Description>1937.37 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="211">
+    <Description>1944.80 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="212">
+    <Description>1952.22 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="213">
+    <Description>1959.64 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="214">
+    <Description>1967.06 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="215">
+    <Description>1974.49 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="216">
+    <Description>1981.91 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="217">
+    <Description>1989.33 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="218">
+    <Description>1996.75 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="219">
+    <Description>2004.17 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="220">
+    <Description>2011.59 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="221">
+    <Description>2019.01 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="222">
+    <Description>2026.43 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="223">
+    <Description>2033.84 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="224">
+    <Description>2041.26 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="225">
+    <Description>2048.68 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="226">
+    <Description>2056.09 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="227">
+    <Description>2063.51 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="228">
+    <Description>2070.93 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="229">
+    <Description>2078.34 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="230">
+    <Description>2085.75 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="231">
+    <Description>2093.17 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="232">
+    <Description>2100.58 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="233">
+    <Description>2108.00 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="234">
+    <Description>2115.41 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="235">
+    <Description>2122.82 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="236">
+    <Description>2130.23 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="237">
+    <Description>2137.64 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="238">
+    <Description>2145.05 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="239">
+    <Description>2152.46 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="240">
+    <Description>2159.87 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="241">
+    <Description>2167.28 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="242">
+    <Description>2174.69 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="243">
+    <Description>2182.10 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="244">
+    <Description>2189.50 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="245">
+    <Description>2196.91 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="246">
+    <Description>2204.32 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="247">
+    <Description>2211.72 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="248">
+    <Description>2219.13 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="249">
+    <Description>2226.53 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="250">
+    <Description>2233.94 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="251">
+    <Description>2241.34 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="252">
+    <Description>2248.74 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="253">
+    <Description>2256.15 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="254">
+    <Description>2263.55 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="255">
+    <Description>2270.95 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="256">
+    <Description>2278.35 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="257">
+    <Description>2285.75 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="258">
+    <Description>2293.15 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="259">
+    <Description>2300.55 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="260">
+    <Description>2307.95 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="261">
+    <Description>2315.35 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="262">
+    <Description>2322.75 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="263">
+    <Description>2330.14 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="264">
+    <Description>2337.54 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="265">
+    <Description>2344.94 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="266">
+    <Description>2352.33 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="267">
+    <Description>2359.73 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="268">
+    <Description>2367.12 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="269">
+    <Description>2374.51 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="270">
+    <Description>2381.91 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="271">
+    <Description>2389.30 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="272">
+    <Description>2396.69 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="273">
+    <Description>2404.08 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="274">
+    <Description>2411.47 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="275">
+    <Description>2418.86 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="276">
+    <Description>2426.25 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="277">
+    <Description>2433.64 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="278">
+    <Description>2441.03 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="279">
+    <Description>2448.42 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="280">
+    <Description>2455.81 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="281">
+    <Description>2463.20 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="282">
+    <Description>2470.58 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="283">
+    <Description>2477.97 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="284">
+    <Description>2485.35 nm</Description>
+  </PAMRasterBand>
+  <PAMRasterBand band="285">
+    <Description>2492.74 nm</Description>
+  </PAMRasterBand>
+</PAMDataset>
