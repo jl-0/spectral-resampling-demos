@@ -24,7 +24,9 @@ fork branch, which adds two opt-in options to EnMAP-Box's spectral resampling, *
 wavelengths** and **source-FWHM (quadrature) correction**, plus a fix so EnMAP-Box can start
 without a GUI. Try it in a Codespace now.
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jl-0/spectral-resampling-demos?quickstart=1)
+<p align="center">
+  <a href="https://codespaces.new/jl-0/spectral-resampling-demos?quickstart=1"><img src="https://github.com/codespaces/badge.svg" alt="Open in GitHub Codespaces"></a>
+</p>
 
 On the Cuprite example (EMIT → EnMAP, 117 comparable bands), the median / max difference from an
 independent reference goes from 0.046 % / 2.66 % with the EnMAP-Box default to
