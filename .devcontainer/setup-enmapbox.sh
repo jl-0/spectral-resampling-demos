@@ -11,6 +11,9 @@ export QT_QPA_PLATFORM=offscreen
 
 echo "== demo package"
 "$PY" -m pip install -q --no-deps -e .
+# existing resampling tools the notebooks use (ISOFIT without torch: see pyproject.toml)
+"$PY" -m pip install -q spectral pyspectral ray xxhash numba threadpoolctl
+"$PY" -m pip install -q --no-deps isofit
 
 echo "== EnMAP-Box: $REPO @ $REF -> $SRC"
 if [ ! -d "$SRC/.git" ]; then

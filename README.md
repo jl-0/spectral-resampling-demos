@@ -28,10 +28,20 @@ without a GUI. Try it in a Codespace now.
   <a href="https://codespaces.new/jl-0/spectral-resampling-demos?quickstart=1"><img src="https://github.com/codespaces/badge.svg" alt="Open in GitHub Codespaces"></a>
 </p>
 
-On the Cuprite example (EMIT → EnMAP, 117 comparable bands), the median / max difference from an
-independent reference goes from 0.046 % / 2.66 % with the EnMAP-Box default to
-0.002 % / 0.36 % with both options on. Reproduce it with
-`python scripts/demo_enmapbox_resampling.py`.
+**Status: the options don't improve the result yet.** `python scripts/demo_enmapbox_resampling.py`
+runs EnMAP-Box's *Spectral resampling (to EnMAP)* on the Cuprite example and compares it with
+`srfdemo`'s quadrature resampler (117 EnMAP bands that EMIT can honestly produce):
+
+| EnMAP-Box variant | median / max difference |
+|---|---|
+| default (whole-nm wavelengths, blurs twice) | 0.024 % / 1.30 % |
+| + exact wavelengths | 0.019 % / 1.43 % |
+| + exact wavelengths + source FWHM | 0.038 % / 1.35 % |
+
+The source-FWHM option applies the correct, narrower blur kernel, but samples it only at EMIT's
+band centres. For EnMAP's ~10 nm SWIR bands that kernel (~5 nm) is narrower than EMIT's 7.4 nm
+spacing, so it is badly undersampled. `srfdemo` had the same flaw until it started applying the
+kernel on a spline through the samples (notebook 01 §7), which is the next fix for the fork.
 
 Once it's running, open the forwarded port **6080** (password `vscode`) and run `qgis` in the
 desktop's terminal. The first start builds the container and takes about 10 minutes. The same
@@ -46,6 +56,7 @@ EnMAP-Box there, including the missing-dependency fix. It covers macOS and
 
 ```bash
 uv venv && uv pip install -e ".[notebook,test]"
+uv pip install --no-deps isofit     # ISOFIT's resampler, without torch (see pyproject.toml)
 .venv/bin/jupyter lab notebooks/
 ```
 
@@ -57,13 +68,30 @@ The notebooks are generated from `notebooks/build_notebooks.py`, so edit that fi
 run `python notebooks/build_notebooks.py --execute` to refresh them with outputs.
 `pytest` covers the resampling core.
 
+## Existing tools this builds on
+
+The notebooks use these where they cover the job, and link back to them:
+
+| Tool | Used for |
+|---|---|
+| [ISOFIT](https://github.com/isofit/isofit) (`isofit.core.common.resample_spectrum`) | Fine spectrum → sensor channels (Gaussian SRFs); the truth in comparisons |
+| [Spectral Python](https://github.com/spectralpython/spectral) (`spectral.BandResampler`) | Sensor → sensor resampling, as a comparison |
+| [pyspectral](https://github.com/pytroll/pyspectral) | ESA's tabulated Sentinel-2 MSI SRFs |
+| [EnMAP-Box](https://github.com/EnMAP-Box/enmap-box) | Spectral resampling in QGIS (container) |
+| [emit-sds-l1b](https://github.com/emit-sds/emit-sds-l1b) | EMIT per-column wavelength calibration (source of the bundled smile table) |
+
+`srfdemo` covers only what we didn't find there: parametric non-Gaussian lineshapes,
+sensor-to-sensor resampling with the quadrature rule (no double blur), per-detector-column
+(smile) matrices and coverage QA.
+
 ## Layout
 
 ```
 src/srfdemo/srf.py    lineshapes, resampling matrices (fine->sensor, sensor->sensor
-                      quadrature rule, per-column), NaN-aware apply with coverage QA
+                      quadrature rule, tabulated SRFs, per-column), NaN-aware apply with coverage QA
+src/srfdemo/sensors.py  published sensor SRFs via pyspectral (ESA Sentinel-2 MSI)
 src/srfdemo/data.py   CMR search, download, open L2A, GLT orthorectification, spectral GeoTIFF
-src/srfdemo/toy.py    synthetic fine-resolution spectrum, Sentinel-2 Gaussian band approximations
+src/srfdemo/toy.py    synthetic fine-resolution spectrum
 src/srfdemo/resources/emit_smile_20220421.npz
                       EMIT per-column centre offsets (1280 cols x 328 channels), derived from
                       emit-sds-l1b data/emit/EMIT_WavelengthCenters_20220421 (TVAC2 fit)
@@ -76,7 +104,6 @@ Processing plugin unchanged.
 
 * The fine-resolution spectrum in notebook 01 is **synthetic** (`srfdemo.toy`). Swap in a
   real high-resolution radiance (MODTRAN/libRadtran, TSIS-1 HSRS) for quantitative numbers.
-* Sentinel-2 SRFs are **Gaussian approximations**; use ESA's tabulated SRFs for real work.
 * The bundled EMIT smile table is the **2022 pre-flight** fit. On-orbit retrievals
   (Ahlebæk et al. 2026, EGUsphere preprint) report ~1 % of a channel width.
 * EMIT L2A products have **1242 crosstrack samples**; the focal plane and calibration files

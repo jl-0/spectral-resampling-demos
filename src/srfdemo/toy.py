@@ -55,13 +55,3 @@ def scene(wl=None, step=0.05, atmosphere=True):
             t -= _lorentz(wl, c + rng.normal(0, 0.2), 0.4, 0.35 * rng.uniform(0.5, 1.0))
         s = s * np.clip(t, 0.02, 1.0)
     return wl, s
-
-
-# Sentinel-2A MSI band centres and widths (nm), Gaussian approximations of
-# the published SRFs (ESA S2-SRF document). Good enough for a demo; real work
-# should use the tabulated SRFs.
-SENTINEL2A = {
-    "B1": (442.7, 21), "B2": (492.4, 66), "B3": (559.8, 36), "B4": (664.6, 31),
-    "B5": (704.1, 15), "B6": (740.5, 15), "B7": (782.8, 20), "B8": (832.8, 106),
-    "B8A": (864.7, 21), "B9": (945.1, 20), "B11": (1613.7, 91), "B12": (2202.4, 175),
-}

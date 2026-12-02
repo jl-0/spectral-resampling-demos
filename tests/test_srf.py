@@ -86,3 +86,16 @@ def test_per_column_corrects_a_synthetic_smile():
     ignored = srf.hyperspectral_matrix(c, f, c, 14.0)[0] @ edge_obs
     inner = slice(3, -3)
     assert np.abs(corrected - nominal)[inner].max() < 0.25 * np.abs(ignored - nominal)[inner].max()
+
+
+def test_hyperspectral_matrix_narrow_kernel_is_resolved():
+    # EMIT-like 8.5 nm channels every 7.4 nm -> a 10 nm target: the extra-blur kernel
+    # (~5.3 nm) is narrower than the channel spacing and must not be undersampled.
+    wl = np.arange(380, 2520, 0.05)
+    spec = 0.3 + 0.1 * np.sin(wl / 40.0) + 0.05 * np.exp(-0.5 * ((wl - 1500) / 12) ** 2)
+    c = np.arange(400, 2490, 7.4)
+    obs = srf.response_matrix(wl, c, 8.5) @ spec
+    tc = np.arange(905, 2440, 10.0)
+    truth = srf.response_matrix(wl, tc, 10.0) @ spec
+    got = srf.hyperspectral_matrix(c, 8.5, tc, 10.0)[0] @ obs
+    assert np.max(np.abs(got / truth - 1)) < 2e-3

@@ -12,6 +12,14 @@ dependencies = [
   "h5py>=3.8",
   "earthaccess>=0.11",
   "rasterio>=1.3",
+  "spectral>=0.23",        # Spectral Python: BandResampler
+  "pyspectral>=0.13",      # published sensor SRFs (ESA Sentinel-2 MSI)
+  # ISOFIT's resampler. ISOFIT itself is installed with --no-deps (README), because its full
+  # dependency set brings torch and pins h5py/netCDF4; these are what its import needs.
+  "ray",
+  "xxhash",
+  "numba",
+  "threadpoolctl",
 ]
 
 [project.optional-dependencies]

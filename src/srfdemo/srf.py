@@ -88,30 +88,72 @@ def response_matrix(wl_in, centers, fwhms, shape="gaussian", **shape_kw):
     return W
 
 
-def hyperspectral_matrix(src_centers, src_fwhms, tgt_centers, tgt_fwhms):
+def _spline_to_grid(src_centers, grid_step=None):
+    """Linear operator: source channel values -> cubic-spline curve on a fine grid."""
+    from scipy.interpolate import CubicSpline
+
+    src_centers = np.asarray(src_centers, float)
+    if grid_step is None:
+        grid_step = np.diff(src_centers).min() / 10
+    grid = np.arange(src_centers[0], src_centers[-1] + grid_step / 2, grid_step)
+    to_grid = CubicSpline(src_centers, np.eye(src_centers.size), axis=0)(grid)   # (grid, src)
+    return grid, to_grid, grid_step
+
+
+def tabulated_response(wl, srfs):
+    """Rows of tabulated SRFs ``[(srf_wl, srf_response), ...]`` on the grid ``wl``, each summing to 1."""
+    wl = np.asarray(wl, float)
+    R = np.array([np.interp(wl, w, r, left=0.0, right=0.0) for w, r in srfs])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return R / R.sum(axis=1, keepdims=True)
+
+
+def tabulated_matrix(src_centers, srfs, grid_step=None):
+    """Matrix from sensor channels to targets with tabulated SRFs (e.g. ESA's Sentinel-2 curves).
+
+    The source samples are spline-interpolated onto a fine grid and the target SRF is applied
+    there. The source's own blur is *not* removed (a tabulated target has no closed-form
+    "extra blur"); that is a small error only while the target is much wider than the source.
+    """
+    grid, to_grid, _ = _spline_to_grid(src_centers, grid_step)
+    return tabulated_response(grid, srfs) @ to_grid
+
+
+def hyperspectral_matrix(src_centers, src_fwhms, tgt_centers, tgt_fwhms, grid_step=None):
     """Matrix from one sensor's channels to another's (both Gaussian).
 
     The source channels already blurred the spectrum by their own SRFs, so we
     must not apply the full target width again. Gaussians compose by adding
     variances, so the extra blur needed is ``sqrt(tgt^2 - src^2)``. Where the
     target is *narrower* than the source the information is gone; we fall back
-    to the smallest width that keeps the kernel resolvable and flag it.
+    to a small kernel and flag it.
+
+    That extra-blur kernel is often narrower than the source channel spacing
+    (EMIT -> a 10 nm sensor needs ~5 nm of blur on a 7.4 nm grid), so sampling it
+    only at the source centres badly undersamples it. Instead the source samples
+    are treated as a continuous curve (cubic spline onto a grid ``grid_step`` fine,
+    default 1/10 of the closest channel spacing) and the kernel is applied there.
+    Both steps are folded into one matrix, so ``apply`` and per-column use work
+    unchanged. Spline weights can be slightly negative next to strong curvature.
 
     Returns ``(W, sharpened)`` where ``sharpened`` marks target channels that
     asked for more resolution than the source has.
     """
     src_centers = np.asarray(src_centers, float)
-    src_fwhms = np.asarray(src_fwhms, float)
+    src_fwhms = np.broadcast_to(np.asarray(src_fwhms, float), src_centers.shape)
     tgt_centers = np.asarray(tgt_centers, float)
     tgt_fwhms = np.broadcast_to(np.asarray(tgt_fwhms, float), tgt_centers.shape)
 
+    grid, to_grid, grid_step = _spline_to_grid(src_centers, grid_step)
+
     src_fwhm_at_tgt = np.interp(tgt_centers, src_centers, src_fwhms)
-    spacing = np.interp(tgt_centers, src_centers[1:], np.diff(src_centers))
     extra2 = tgt_fwhms**2 - src_fwhm_at_tgt**2
     sharpened = extra2 <= 0
-    kernel = np.sqrt(np.clip(extra2, (0.5 * spacing) ** 2, None))
-    W = gaussian(src_centers[None, :], tgt_centers[:, None], kernel[:, None])
-    W /= W.sum(axis=1, keepdims=True)
+    kernel = np.sqrt(np.clip(extra2, (2 * grid_step) ** 2, None))
+    K = gaussian(grid[None, :], tgt_centers[:, None], kernel[:, None])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        K /= K.sum(axis=1, keepdims=True)
+    W = K @ to_grid
     return W, sharpened
 
 

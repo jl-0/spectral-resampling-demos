@@ -32,6 +32,9 @@ if "google.colab" in sys.modules:
     from importlib.metadata import version
     fsspec_pin = "fsspec==" + version("fsspec")
     %pip install -q "srfdemo @ git+https://github.com/{REPO}@{BRANCH}" "{{fsspec_pin}}"
+    # ISOFIT for its resampler only: --no-deps skips torch and its h5py/netCDF4 pins
+    # (srfdemo already installs the few runtime deps ISOFIT's import needs)
+    %pip install -q --no-deps isofit
 '''
 
 
@@ -122,6 +125,21 @@ This notebook needs **no data download**. It uses a synthetic, finely sampled sp
 | **FWHM** | Full width at half maximum of the SRF (EMIT: ~8.5 nm). |
 | **Smile** | In a pushbroom spectrometer each cross-track detector column records its own spectrum; optical distortion makes a channel's centre wavelength vary slightly from column to column, typically a curve that "smiles" across the array. |
 | **Keystone** | The spatial counterpart: a given ground pixel lands in slightly different columns at different wavelengths. Not covered here. |
+
+### Existing tools used here, and what this repo adds
+
+| Tool | What it does | Used in |
+|---|---|---|
+| [ISOFIT](https://github.com/isofit/isofit) `isofit.core.common.resample_spectrum` | Convolves a fine spectrum with Gaussian (or tabulated) SRFs. EMIT's own L1B/L2A code calls it. | §3 (simulate EMIT), §7 (truth and the shortcut) |
+| [Spectral Python (SPy)](https://github.com/spectralpython/spectral) `spectral.BandResampler` | Sensor-to-sensor resampling between Gaussian band sets | §7 |
+| [pyspectral](https://github.com/pytroll/pyspectral) | Official tabulated SRFs for many sensors (ESA's Sentinel-2 MSI here) | §7, notebook 02 |
+| [EnMAP-Box](https://github.com/EnMAP-Box/enmap-box) | QGIS plugin with spectral resampling to sensors | The QGIS container ([README](https://github.com/jl-0/spectral-resampling-demos#resampling-demo-with-qgis)) |
+| [emit-sds-l1b](https://github.com/emit-sds/emit-sds-l1b) `data/emit/EMIT_WavelengthCenters_20220421` | EMIT's per-column wavelength calibration | §2 (bundled as `emit_smile_20220421.npz`) |
+
+`srfdemo` (this repo) only does what we didn't find in those tools: parametric non-Gaussian
+lineshapes, sensor-to-sensor resampling with the quadrature rule, per-detector-column (smile)
+matrices, and coverage QA. If one of these already exists somewhere, please
+[open an issue](https://github.com/jl-0/spectral-resampling-demos/issues).
 """),
 code(COLAB_SETUP),
 code(r"""
@@ -129,7 +147,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 from importlib.resources import files
 
-from srfdemo import srf, toy
+from isofit.core.common import resample_spectrum      # ISOFIT
+from spectral import BandResampler                    # Spectral Python (SPy)
+from srfdemo import sensors, srf, toy                 # this repo
 
 plt.rcParams.update({"figure.figsize": (10, 3.6), "axes.grid": True, "grid.alpha": 0.3})
 EMIT_FWHM = 8.5      # nm, typical EMIT channel width
@@ -205,7 +225,10 @@ very narrow atmospheric-style lines.
 code(r"""
 wl_fine, scene = toy.scene()
 centers = np.arange(400, 2490, EMIT_STEP)          # an EMIT-like channel grid
-obs = srf.response_matrix(wl_fine, centers, EMIT_FWHM) @ scene
+emit_f = np.full(centers.size, EMIT_FWHM)
+obs = resample_spectrum(scene, wl_fine, centers, emit_f)            # ISOFIT: fine spectrum -> EMIT-like channels
+ours = srf.response_matrix(wl_fine, centers, EMIT_FWHM) @ scene     # srfdemo, same Gaussian SRFs
+print(f"ISOFIT vs srfdemo for Gaussian SRFs: max relative difference {np.max(np.abs(ours / obs - 1)):.1e}")
 
 fig, ax = plt.subplots()
 ax.plot(wl_fine, scene, lw=0.5, color="0.6", label="scene (0.05 nm)")
@@ -215,6 +238,10 @@ for name, (c, *_ ) in toy.MINERAL_FEATURES.items():
 ax.set(xlabel="wavelength (nm)", ylabel="reflectance-like", ylim=(0, 0.55)); ax.legend(); plt.show()
 """),
 md(r"""
+ISOFIT's resampler takes a Gaussian or a tabulated SRF file. §4–6 sweep parametric
+non-Gaussian shapes, so they use `srf.response_matrix`, which matches ISOFIT for the
+Gaussian case (checked above).
+
 ## 4. Experiment: lineshape mismatch
 
 Suppose the instrument's true SRF is flat-topped (or skewed), but processing assumes a
@@ -314,32 +341,108 @@ centre is insensitive to shifts to first order. Shifts show up instead as the sl
 narrow Nd line is 2–4× more sensitive than the broad kaolinite feature. That's why REE
 mapping (the critical-minerals case) is where SRF knowledge pays off first.
 
-## 7. Cross-sensor resampling: don't blur twice
+## 7. Cross-sensor resampling: existing tools vs the double blur
 
-To move EMIT data to another sensor's bands, the textbook shortcut is to apply the target
-SRF to EMIT's samples. But EMIT's channels already blurred the spectrum by 8.5 nm, and
-Gaussian widths add in quadrature, so the correct extra blur is √(FWHM²_target −
-FWHM²_EMIT). `srf.hyperspectral_matrix` does that. If the target is *narrower* than EMIT the
-information is gone, and the function flags it instead of pretending.
+To move EMIT data to another sensor's bands, the common shortcut applies the target SRF to
+EMIT's samples. But EMIT's channels already blurred the spectrum by 8.5 nm. Gaussian widths
+add in quadrature, so the extra blur needed is only √(FWHM²_target − FWHM²_EMIT).
+
+Three ways to go from EMIT-like channels to Gaussian target channels every 10 nm, each compared
+with the truth (the fine spectrum convolved with the target SRF directly, by ISOFIT):
+
+* **ISOFIT `resample_spectrum` on EMIT's samples:** the shortcut. The function is meant for fine
+  spectra; this shows what happens when it's reused on sensor data.
+* **SPy `BandResampler`:** weights the target Gaussian over each source band's ±FWHM/2 window.
+* **`srf.hyperspectral_matrix` (this repo):** the quadrature rule, applied to a cubic spline
+  through EMIT's samples, because the extra-blur kernel is often narrower than EMIT's 7.4 nm
+  channel spacing.
 """),
 code(r"""
-s2_c = np.array([v[0] for v in toy.SENTINEL2A.values()])
-s2_f = np.array([v[1] for v in toy.SENTINEL2A.values()], float)
-truth = srf.response_matrix(wl_fine, s2_c, s2_f) @ scene                 # fine spectrum -> S2 directly
-correct = srf.hyperspectral_matrix(centers, np.full(centers.size, EMIT_FWHM), s2_c, s2_f)[0] @ obs
-naive = srf.response_matrix(centers, s2_c, s2_f) @ obs                   # target SRF on EMIT samples
-print("Sentinel-2 band   truth    quadrature-corrected   naive")
-for b, t, c_, n in zip(toy.SENTINEL2A, truth, correct, naive):
-    print(f"  {b:4s}           {t:.4f}   {c_:.4f} ({100*(c_/t-1):+.2f}%)   {n:.4f} ({100*(n/t-1):+.2f}%)")
+tgt_c = np.arange(905, 2440, 10.0)
+widths = [9, 10, 11, 15, 20, 30]
+methods = {
+    "ISOFIT on EMIT samples (blurs twice)": lambda f: resample_spectrum(obs, centers, tgt_c, f),
+    "SPy BandResampler": lambda f: BandResampler(centers, tgt_c, emit_f, f)(obs),
+    "srfdemo quadrature": lambda f: srf.hyperspectral_matrix(centers, emit_f, tgt_c, f)[0] @ obs,
+}
+worst = {name: [] for name in methods}
+print(f"{'target FWHM':>11s}" + "".join(f"{n:>40s}" for n in methods) + "   (max |error| %, median |error| %)")
+for w in widths:
+    f = np.full(tgt_c.size, float(w))
+    truth = resample_spectrum(scene, wl_fine, tgt_c, f)
+    row = f"{w:9d} nm"
+    for name, run in methods.items():
+        e = 100 * np.abs(run(f) / truth - 1)
+        worst[name].append(e.max())
+        row += f"{e.max():30.2f} / {np.median(e):7.4f}"
+    print(row)
+
+fig, ax = plt.subplots()
+for name, v in worst.items():
+    ax.semilogy(widths, v, "o-", label=name)
+ax.set(xlabel="target FWHM (nm)", ylabel="max |error| (%)",
+       title="EMIT (8.5 nm) to a Gaussian target sensor, worst channel")
+ax.legend(); plt.show()
+"""),
+md(r"""
+Medians are tiny for every method because the toy is smooth almost everywhere. The worst
+channels, on the narrow Nd lines and steep feature edges, tell them apart:
+
+* the **shortcut** is off by 0.6–3 %, less as the target gets wider;
+* **SPy** does better than the shortcut near EMIT's width, but gets *worse* for wide targets
+  (3–4 % at 20–30 nm) because it drops the target SRF's tails outside each band's window;
+* the **quadrature rule** stays under 0.6 % at every width.
+
+### Sentinel-2, with its real SRFs
+
+Multispectral bands aren't Gaussian. `pyspectral` supplies ESA's tabulated Sentinel-2A
+curves (`srfdemo.sensors.sentinel2`; the first call downloads them, ~14 MB). B10 (cirrus,
+1375 nm) sits in a water band and is skipped.
+"""),
+code(r"""
+s2 = sensors.sentinel2()
+names = [b for b in s2 if b != "B10"]
+tab = [(s2[b]["wl"], s2[b]["response"]) for b in names]
+s2_c = np.array([s2[b]["center"] for b in names])
+s2_f = np.array([s2[b]["fwhm"] for b in names])
+
+truth = srf.tabulated_response(wl_fine, tab) @ scene                   # ESA SRFs on the fine spectrum
+results = {
+    "Gaussian shape, perfect data": resample_spectrum(scene, wl_fine, s2_c, s2_f),
+    "ESA SRF on EMIT (srfdemo)": srf.tabulated_matrix(centers, tab) @ obs,
+    "Gaussian on EMIT (SPy)": BandResampler(centers, s2_c, emit_f, s2_f)(obs),
+}
+print(f"{'band':5s}{'centre':>8s}{'FWHM':>6s}" + "".join(f"{k:>30s}" for k in results) + "   (error vs truth, %)")
+for i, b in enumerate(names):
+    print(f"{b:5s}{s2_c[i]:8.1f}{s2_f[i]:6.0f}" + "".join(f"{100 * (v[i] / truth[i] - 1):+30.2f}" for v in results.values()))
+
+fig, ax = plt.subplots()
+for b in ("B05", "B06", "B07", "B8A"):
+    line, = ax.plot(s2[b]["wl"], s2[b]["response"] / s2[b]["response"].max(), label=f"{b} (ESA)")
+    gw = np.linspace(s2[b]["center"] - 2 * s2[b]["fwhm"], s2[b]["center"] + 2 * s2[b]["fwhm"], 400)
+    ax.plot(gw, srf.gaussian(gw, s2[b]["center"], s2[b]["fwhm"]) / srf.gaussian(0, 0, s2[b]["fwhm"]),
+            "--", color=line.get_color(), lw=1)
+ax.set(xlim=(680, 940), xlabel="wavelength (nm)", ylabel="relative response",
+       title="Sentinel-2 red-edge bands: ESA's curves (solid) vs Gaussians of the same centre and FWHM (dashed)")
+ax.legend(fontsize=8, loc="center right"); plt.show()
 
 narrow_c = np.arange(700, 900, 2.0)
-_, sharpened = srf.hyperspectral_matrix(centers, np.full(centers.size, EMIT_FWHM), narrow_c, 5.0)
-print(f"\nEMIT -> hypothetical 5 nm sensor: {sharpened.sum()} of {sharpened.size} target channels flagged "
+_, sharpened = srf.hyperspectral_matrix(centers, emit_f, narrow_c, 5.0)
+print(f"EMIT -> hypothetical 5 nm sensor: {sharpened.sum()} of {sharpened.size} target channels flagged "
       "as needing more resolution than EMIT has.")
 """),
 md(r"""
-For broad multispectral bands the double-blur shortcut costs little. It grows as the target
-approaches EMIT's own width, which is the hyperspectral-to-hyperspectral case that a
+Replacing ESA's curve with a Gaussian of the same centre and FWHM costs up to ~2 % (B07) even
+with *perfect* data: §4's lineshape lesson again, now for a real sensor. Applying the official
+curve to EMIT data is closest on most bands, and SPy's window cut-off shows up again on the
+widest band (B12, 173 nm). B06 stays off by ~2 % with every method, and B07 by 0.7–1.9 %:
+the toy's Nd lines and 760 nm band sit on their edges, detail EMIT's 8.5 nm channels have
+already smoothed away. (SPy's smaller B07 and B8A errors come from its Gaussian and its window
+cut-off happening to cancel, not from a better shape.)
+
+So the lesson flips with the target. For **multispectral** targets the SRF *shape* matters
+more than the double blur, and tabulated curves exist (pyspectral covers many sensors). For
+**hyperspectral** targets near EMIT's own width, the double blur dominates, which is the case a
 multi-sensor EAGLE-era product depends on.
 
 ## Takeaways
@@ -350,8 +453,9 @@ multi-sensor EAGLE-era product depends on.
    0.5–1 nm smile produces percent-level errors wherever the spectrum is sloped.
 3. **Band depth** is most sensitive to SRF shape and FWHM, and narrow features are the most
    sensitive of all.
-4. **Cross-sensor** resampling should use the source's own SRF (quadrature rule at minimum,
-   tabulated SRFs at best) and flag channels it can't honestly produce.
+4. **Cross-sensor** resampling should remove the source's own blur (quadrature rule, resolved
+   on a fine grid), use the target's *real* SRF where it's published (pyspectral), and flag
+   channels it can't honestly produce.
 5. Correcting smile needs the **detector column** for every pixel. That lives in the GLT,
    which notebook 02 uses on real EMIT data.
 
@@ -360,6 +464,12 @@ EMIT imaging spectrometer*, RSE 303, 113986, doi:10.1016/j.rse.2023.113986. ·
 Ahlebæk, M. J., Thompson, D. R., Eckert, R. F., Brodrick, P. G., Frandsen, M. T., Green, R. O.
 (2026), *Beyond Spectral Smile: Comprehensive Imaging Spectrometer Wavelength Calibration from
 Atmospheric Features*, EGUsphere preprint, doi:10.5194/egusphere-2026-4701.
+
+**Software.** [ISOFIT](https://github.com/isofit/isofit) ·
+[Spectral Python](https://github.com/spectralpython/spectral) ·
+[pyspectral](https://github.com/pytroll/pyspectral) ·
+[EnMAP-Box](https://github.com/EnMAP-Box/enmap-box) ·
+[emit-sds-l1b](https://github.com/emit-sds/emit-sds-l1b)
 """),
 ]
 
@@ -378,7 +488,7 @@ This notebook downloads **one** EMIT L2A reflectance granule from collection ver
 1. shows the scene and a mineral spectrum,
 2. maps the **detector column** of every pixel through the GLT (the hook for smile correction),
 3. estimates what an uncorrected smile *would* do to this scene,
-4. resamples a subset to Sentinel-2 with the quadrature rule, and
+4. resamples a subset to Sentinel-2 with ESA's tabulated SRFs (via pyspectral), and
 5. writes GeoTIFFs with proper per-band wavelength metadata for QGIS / EnMAP-Box
    (see `docs/QGIS-setup.md`).
 
@@ -393,7 +503,7 @@ import matplotlib.pyplot as plt
 import rasterio
 from rasterio.transform import Affine
 
-from srfdemo import data, srf, toy
+from srfdemo import data, sensors, srf
 
 plt.rcParams.update({"figure.figsize": (10, 3.6), "axes.grid": True, "grid.alpha": 0.3})
 """),
@@ -529,20 +639,25 @@ that shows up as across-track striping. Per-column resampling (`srf.per_column_m
 `srf.apply_per_column`, driven by the `columns` array above) removes it, given the
 sensor's true per-column centres.
 
-## 6. Resample the crop to Sentinel-2 (quadrature rule, with coverage QA)
+## 6. Resample the crop to Sentinel-2 (ESA's SRFs, with coverage QA)
+
+The Sentinel-2 curves come from [pyspectral](https://github.com/pytroll/pyspectral) (see notebook 01 §7 for
+why the real shape matters more than the double blur for these broad bands). Coverage is the
+fraction of each band's SRF that falls on valid EMIT channels. It's 1 for every band here; it
+would drop for a band touching the masked water bands (like B10, which is skipped).
 """),
 code(r"""
-s2_names = list(toy.SENTINEL2A)
-s2_c = np.array([toy.SENTINEL2A[k][0] for k in s2_names])
-s2_f = np.array([toy.SENTINEL2A[k][1] for k in s2_names], float)
-W, sharpened = srf.hyperspectral_matrix(wl, fwhm, s2_c, s2_f)
+s2_srfs = sensors.sentinel2()
+s2_names = [b for b in s2_srfs if b != "B10"]          # B10 (1375 nm cirrus) is inside a water band
+s2_c = np.array([s2_srfs[b]["center"] for b in s2_names])
+s2_f = np.array([s2_srfs[b]["fwhm"] for b in s2_names])
+W = srf.tabulated_matrix(wl, [(s2_srfs[b]["wl"], s2_srfs[b]["response"]) for b in s2_names])
 s2, coverage = srf.apply(W, cube, valid=good)
-print("bands needing more resolution than EMIT has:", [n for n, s in zip(s2_names, sharpened) if s] or "none")
 print("min SRF coverage per band:", {n: round(float(np.nanmin(c)), 3) for n, c in zip(s2_names, np.moveaxis(coverage, -1, 0))})
 
 fig, ax = plt.subplots()
 ax.plot(wl, spec, color="0.6", label="EMIT")
-ax.plot(s2_c, s2[iy, ix], "o", label="as Sentinel-2 (Gaussian approx. SRFs)")
+ax.plot(s2_c, s2[iy, ix], "o", label="as Sentinel-2 (ESA SRFs via pyspectral)")
 ax.set(xlabel="wavelength (nm)", ylabel="reflectance"); ax.legend(); plt.show()
 """),
 md(r"""
