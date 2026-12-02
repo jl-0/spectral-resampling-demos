@@ -38,7 +38,8 @@ Open it now in
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jl-0/spectral-resampling-demos?quickstart=1)
 
 Prefer your desktop QGIS 3.44? See [`docs/QGIS-setup.md`](docs/QGIS-setup.md) for installing
-EnMAP-Box there, including the missing-dependency fix.
+EnMAP-Box there, including the missing-dependency fix. It covers macOS and
+[Windows](docs/QGIS-setup.md#6-windows), including running this container locally on Windows.
 
 ## Run locally
 

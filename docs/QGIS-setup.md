@@ -1,9 +1,10 @@
-# QGIS setup for EMIT data (macOS)
+# QGIS setup for EMIT data (macOS and Windows)
 
 Goal: open EMIT L2A reflectance in QGIS as a proper *spectral* raster (real wavelengths on
 every band), and get the existing **EnMAP-Box** plugin working for spectral profiles and
 resampling. Written against **QGIS 3.44 LTR** (official macOS installer) and **EnMAP-Box
 3.17.9**, checked on Apple Silicon on 2026-12-01.
+**On Windows**, read §6 alongside these steps; it lists only what differs.
 
 ## 1. Install QGIS
 
@@ -139,7 +140,49 @@ Codespaces' amd64), with all EnMAP-Box core dependencies preinstalled and EnMAP-
 from the `jl-0/enmap-box` fork branch, which adds the resampling options described in §4. No
 changes to your desktop QGIS. See `.devcontainer/START-HERE.md`.
 
-## 6. Troubleshooting
+## 6. Windows
+
+Everything above applies; these are the Windows-specific differences. *Not yet tested on a
+Windows machine.*
+
+### 6a. Desktop QGIS 3.44
+
+1. **Install.** From <https://qgis.org/download/> take the **3.44 LTR standalone installer
+   (MSI)**. (The OSGeo4W network installer works too; choose the `qgis-ltr` package.)
+2. **EnMAP-Box plugin:** same as §2a.
+3. **Dependencies (§2b).** Either:
+   * **QGIS Python Console:** paste the §2b snippet but **delete the `os.makedirs(...)` line**
+     (that macOS path doesn't exist on Windows); or
+   * **OSGeo4W Shell** (Start menu → *QGIS 3.44 → OSGeo4W Shell*, installed by both
+     installers), which already points at QGIS's Python:
+
+     ```bat
+     python -m pip install -U pyqtgraph colorama defusedxml skops netCDF4
+     ```
+
+   If you installed QGIS under `C:\Program Files`, run the shell **as administrator**, or pip
+   can't write there.
+4. **Headless runs (§3b).** `qgis_process` is a batch file in the install's `bin` folder,
+   named after the package, e.g.
+   `"C:\Program Files\QGIS 3.44.x\bin\qgis_process-qgis-ltr.bat" run enmapbox:ImportEmitL2AProduct -- ...`.
+   From the OSGeo4W Shell, `qgis_process-qgis-ltr` on its own works.
+
+### 6b. The container (QGIS 4.4 + EnMAP-Box fork)
+
+* **No install at all:** use the **Open in GitHub Codespaces** badge in the README. It runs in
+  the browser, so Windows doesn't matter.
+* **Locally:** install **Docker Desktop** (WSL 2 backend), **VS Code**, and the
+  **Dev Containers** extension. Clone the repo, open the folder in VS Code, choose
+  *Reopen in Container*, then browse to <http://localhost:6080> (password `vscode`).
+  * For a much faster build and file access, clone **inside WSL** (e.g. Ubuntu,
+    `~/spectral-resampling-demos`) rather than onto `C:\`, and open it with
+    *WSL: Open Folder in WSL* before *Reopen in Container*.
+  * Give Docker Desktop at least **8 GB RAM** and ~15 GB free disk (*Settings → Resources*);
+    the image is about 6.4 GB.
+  * The repo's `.gitattributes` keeps shell scripts LF even when Git's `core.autocrlf` is on;
+    with CRLF line endings the container setup would fail with `$'\r': command not found`.
+
+## 7. Troubleshooting
 
 | Symptom | Fix |
 |---|---|
@@ -149,3 +192,5 @@ changes to your desktop QGIS. See `.devcontainer/START-HERE.md`.
 | Deps vanished after a QGIS update | Expected: re-run §2b. |
 | EMIT layer sits off the coast of Africa / has no CRS | You opened the raw `.nc` (§3c). Use §3a or §3b. |
 | GRASS warnings from `qgis_process` | Harmless for this workflow. |
+| Windows: pip `Permission denied` / `Access is denied` | Run the OSGeo4W Shell as administrator (§6a). |
+| Windows container: `$'\r': command not found` | Line endings: re-clone after `git config --global core.autocrlf input`, or clone inside WSL (§6b). |
