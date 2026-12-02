@@ -15,19 +15,30 @@ Tip: Cmd-click (Mac) or Ctrl-click a badge to open Colab in a new tab.
 On Colab, each notebook's first cell installs `srfdemo` from this repo; a local run skips that cell.
 The notebooks are committed with outputs, so GitHub also shows every figure without running anything.
 
-QGIS: see [`docs/QGIS-setup.md`](docs/QGIS-setup.md) (QGIS 3.44 + EnMAP-Box, including the
-missing-dependency fix).
+## Resampling demo with QGIS
 
-**QGIS 4.4 + EnMAP-Box in a container** ([`.devcontainer/`](.devcontainer/START-HERE.md)): the same
-devcontainer runs locally (VS Code *Reopen in Container*, or `npx @devcontainers/cli up
---workspace-folder .`) or in GitHub Codespaces. It installs EnMAP-Box from the
+A ready-made **QGIS 4.4 + EnMAP-Box** desktop that runs in your browser, defined by
+[`.devcontainer/`](.devcontainer/START-HERE.md). It installs EnMAP-Box from the
 [`jl-0/enmap-box`](https://github.com/jl-0/enmap-box/tree/resampling-exact-wavelength-source-fwhm)
-fork branch, which adds opt-in **exact source wavelengths** and **source-FWHM (quadrature)**
-options to EnMAP-Box's spectral resampling, plus a headless-start fix. The QGIS GUI is in the
-browser on port 6080. `python scripts/demo_enmapbox_resampling.py` shows what the options fix
-on EMIT data. On the Cuprite example (EMIT → EnMAP, 117 comparable bands), median / max
-difference from the reference goes from 0.046 % / 2.66 % (EnMAP-Box default) to
-0.002 % / 0.36 % with both options on.
+fork branch, which adds two opt-in options to EnMAP-Box's spectral resampling, **exact source
+wavelengths** and **source-FWHM (quadrature) correction**, plus a fix so EnMAP-Box can start
+without a GUI.
+
+On the Cuprite example (EMIT → EnMAP, 117 comparable bands), the median / max difference from an
+independent reference goes from 0.046 % / 2.66 % with the EnMAP-Box default to
+0.002 % / 0.36 % with both options on. Reproduce it with
+`python scripts/demo_enmapbox_resampling.py`.
+
+Once it's running, open the forwarded port **6080** (password `vscode`) and run `qgis` in the
+desktop's terminal. The first start builds the container and takes about 10 minutes. The same
+devcontainer also runs on your own machine: VS Code *Reopen in Container*, or
+`npx @devcontainers/cli up --workspace-folder .`, then <http://localhost:6080>.
+
+Open it now in
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jl-0/spectral-resampling-demos?quickstart=1)
+
+Prefer your desktop QGIS 3.44? See [`docs/QGIS-setup.md`](docs/QGIS-setup.md) for installing
+EnMAP-Box there, including the missing-dependency fix.
 
 ## Run locally
 
