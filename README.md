@@ -22,7 +22,9 @@ A ready-made **QGIS 4.4 + EnMAP-Box** desktop that runs in your browser, defined
 [`jl-0/enmap-box`](https://github.com/jl-0/enmap-box/tree/resampling-exact-wavelength-source-fwhm)
 fork branch, which adds two opt-in options to EnMAP-Box's spectral resampling, **exact source
 wavelengths** and **source-FWHM (quadrature) correction**, plus a fix so EnMAP-Box can start
-without a GUI.
+without a GUI. Try it in a Codespace now.
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jl-0/spectral-resampling-demos?quickstart=1)
 
 On the Cuprite example (EMIT → EnMAP, 117 comparable bands), the median / max difference from an
 independent reference goes from 0.046 % / 2.66 % with the EnMAP-Box default to
@@ -33,9 +35,6 @@ Once it's running, open the forwarded port **6080** (password `vscode`) and run 
 desktop's terminal. The first start builds the container and takes about 10 minutes. The same
 devcontainer also runs on your own machine: VS Code *Reopen in Container*, or
 `npx @devcontainers/cli up --workspace-folder .`, then <http://localhost:6080>.
-
-Open it now in
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jl-0/spectral-resampling-demos?quickstart=1)
 
 Prefer your desktop QGIS 3.44? See [`docs/QGIS-setup.md`](docs/QGIS-setup.md) for installing
 EnMAP-Box there, including the missing-dependency fix. It covers macOS and
