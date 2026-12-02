@@ -1,9 +1,28 @@
-# spectral-resampling-demos
+# Why spectral calibration matters: smile, lineshape and cross-sensor resampling
 
-Demos of **spectral smile**, **lineshape (SRF) mismatch** and **spectral resampling** for
-imaging spectroscopy, using **EMIT L2A reflectance, collection V002 (2023)** as a stand-in
-for future sensors such as EAGLE-VSWIR, where multiple instruments must be combined for the
-best possible product.
+An imaging spectrometer never measures "the spectrum". Each channel records light weighted by
+its own **spectral response function** (SRF): centred at a particular wavelength, with a
+particular width and shape. Those properties vary from instrument to instrument, between the
+detector arrays or spectrometer modules inside one instrument (EnMAP, for example, has separate
+VNIR and SWIR detectors), and even from one detector column to the next (**spectral smile**).
+Most processing chains assume every channel is a perfect Gaussian at its nominal wavelength.
+That's often good enough, but not always, and the cases where it fails are exactly the ones
+the field is moving toward.
+
+**High-fidelity retrievals** fit narrow absorption features (rare-earth lines, mineral band
+shapes, trace gases, atmospheric lines) closely enough that sub-nanometre wavelength errors
+and lineshape mismatch leave percent-level residuals. **Multi-sensor fusion**, such as combining
+EMIT, EnMAP, PRISMA, Tanager, AVIRIS-3, Sentinel-2 and future missions like
+[EAGLE-VSWIR](https://science.nasa.gov/mission/eagle/) into one record, means converting
+data from one set of SRFs to another without blurring twice or inventing resolution that was
+never measured. In both cases the best answer depends on knowing, and using, each instrument's
+real calibration.
+
+This repo is a hands-on introduction to those ideas. The notebooks run in the browser with no
+setup, use **EMIT L2A reflectance (collection V002, 2023)** as the example sensor, and build on
+existing open tools (ISOFIT, Spectral Python, pyspectral, EnMAP-Box) wherever they already do
+the job. They show what smile and lineshape are, how large the errors get, which kinds of
+spectral features are most sensitive, and how to resample between sensors properly.
 
 | Notebook | Run&nbsp;in&nbsp;Google&nbsp;Colab | What it shows |
 |---|---|---|
