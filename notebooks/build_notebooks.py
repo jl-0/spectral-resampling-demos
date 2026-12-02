@@ -8,6 +8,8 @@ committed .ipynb files are executed so GitHub shows the figures.
 """
 
 import argparse
+import html
+import re
 from pathlib import Path
 
 import nbformat as nbf
@@ -33,8 +35,62 @@ if "google.colab" in sys.modules:
 '''
 
 
+# Hover definitions. The first use of each term in a markdown cell is wrapped as
+# <abbr title=..><span title=..>term</span></abbr>: Jupyter/Colab show abbr's dotted underline;
+# GitHub strips <abbr> but keeps the <span> tooltip. Code, maths, links, HTML and headings are skipped.
+GLOSSARY = {
+    "FWHM": "Full width at half maximum: the width of a channel's response where it is half its peak",
+    "SRF": "Spectral response function: how strongly one channel responds to light at each wavelength",
+    "lineshape": "The shape of a channel's spectral response function (Gaussian, flat-topped, skewed, ...)",
+    "smile": "Variation of a channel's centre wavelength across the detector columns of a pushbroom spectrometer",
+    "keystone": "Spatial counterpart of smile: a ground pixel lands in slightly different columns at different wavelengths",
+    "pushbroom": "A spectrometer that images one cross-track line at a time; each detector column sees its own spectrum",
+    "centroid": "Response-weighted mean wavelength of an SRF; equals the peak only for symmetric shapes",
+    "quadrature": "Widths add in quadrature: to reach a target FWHM t from source FWHM s, apply an SRF of width sqrt(t^2 - s^2)",
+    "double blur": "Applying the full target SRF to data the source sensor already blurred, so the result is too wide",
+    "band depth": "1 - (reflectance at a feature's centre / continuum there): the strength of an absorption feature",
+    "continuum": "The smooth background reflectance an absorption feature is measured against",
+    "crosstrack": "Across the flight direction; for EMIT, the 1242 samples across each image line",
+    "cross-track": "Across the flight direction; for EMIT, the 1242 samples across each image line",
+    "GLT": "Geometry lookup table: for each map pixel, which sensor-geometry pixel (line, sample) to take",
+    "L2A": "EMIT Level 2A: surface reflectance after atmospheric correction",
+    "TVAC": "Thermal-vacuum test: pre-flight calibration in a chamber simulating space",
+    "REE": "Rare-earth elements",
+    "Nd": "Neodymium, a rare-earth element with narrow absorption lines in the VNIR",
+    "coverage": "Fraction of a target band's SRF that falls on valid source data",
+}
+_PROTECT = re.compile(r"`[^`]*`|\$[^$]*\$|\]\([^)]*\)|<[^>]+>|https?://\S+")
+
+
+def gloss(text):
+    out, wrapped = [], []
+    seen = set()
+    for line in text.split("\n"):
+        if line.lstrip().startswith("#"):
+            out.append(line)
+            continue
+        parts = _PROTECT.split(line)
+        kept = _PROTECT.findall(line)
+        for i, part in enumerate(parts):
+            for term, definition in GLOSSARY.items():
+                if term.lower() in seen:
+                    continue
+                flags = 0 if term.isupper() or term[:1].isupper() else re.IGNORECASE
+                m = re.search(rf"(?<![\w-]){re.escape(term)}s?(?![\w-])", part, flags)
+                if m:
+                    t = html.escape(definition, quote=True)
+                    wrapped.append(f'<abbr title="{t}"><span title="{t}">{m.group(0)}</span></abbr>')
+                    # placeholder, so later terms can't match inside this tooltip's text
+                    part = part[:m.start()] + f"\x00{len(wrapped) - 1}\x00" + part[m.end():]
+                    seen.add(term.lower())
+            parts[i] = part
+        line = parts[0] + "".join(k + p for k, p in zip(kept, parts[1:]))
+        out.append(line)
+    return re.sub("\x00(\\d+)\x00", lambda m: wrapped[int(m.group(1))], "\n".join(out))
+
+
 def md(s):
-    return nbf.v4.new_markdown_cell(s.strip("\n"))
+    return nbf.v4.new_markdown_cell(gloss(s.strip("\n")))
 
 
 def code(s):
@@ -94,6 +150,12 @@ for name, kw in [("gaussian", {}), ("super_gaussian", {"order": 4}), ("skewed_ga
     r = srf.LINESHAPES[name](wl, 2200, EMIT_FWHM, **kw)
     ax.plot(wl, r, label=f"{name}  (centroid {srf.srf_centroid(wl, r):.2f} nm)")
 ax.axhline(0.5, color="k", lw=0.6, ls=":")
+# label the FWHM: the width of the curves at half their peak
+ax.annotate("", xy=(2200 - EMIT_FWHM / 2, 0.5), xytext=(2200 + EMIT_FWHM / 2, 0.5),
+            arrowprops=dict(arrowstyle="<->", color="k", lw=1.2, shrinkA=0, shrinkB=0))
+ax.text(2200, 0.53, f"FWHM = {EMIT_FWHM} nm", ha="center", va="bottom", fontsize=9,
+        bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.85))
+ax.text(2171, 0.51, "half maximum", fontsize=8, va="bottom")
 ax.set(xlabel="wavelength (nm)", ylabel="relative response", title="Three SRFs, all centred at 2200 nm with FWHM 8.5 nm")
 ax.legend(); plt.show()
 """),
