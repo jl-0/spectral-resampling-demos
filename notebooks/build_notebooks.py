@@ -26,7 +26,10 @@ def colab_badge(name):
 COLAB_SETUP = f'''
 import sys
 if "google.colab" in sys.modules:
-    %pip install -q "srfdemo @ git+https://github.com/{REPO}@{BRANCH}"
+    # keep Colab's preinstalled fsspec (its gcsfs/datasets pin it); s3fs then resolves to match
+    from importlib.metadata import version
+    fsspec_pin = "fsspec==" + version("fsspec")
+    %pip install -q "srfdemo @ git+https://github.com/{REPO}@{BRANCH}" "{{fsspec_pin}}"
 '''
 
 
